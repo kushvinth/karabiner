@@ -3,42 +3,6 @@ import { KarabinerRules } from "./types.ts";
 import { createHyperSubLayers, app, open, window, shell } from "./utils.ts";
 
 const rules: KarabinerRules[] = [
-  {
-    description:
-      "Disable built-in keyboard while an external keyboard is connected",
-    manipulators: [
-      {
-        type: "basic",
-        from: {
-          any: "key_code",
-          modifiers: {
-            optional: ["any"],
-          },
-        },
-        to: [],
-        conditions: [
-          {
-            type: "device_if",
-            identifiers: [
-              {
-                is_keyboard: true,
-                is_built_in_keyboard: true,
-              },
-            ],
-          },
-          {
-            type: "device_exists_if",
-            identifiers: [
-              {
-                is_keyboard: true,
-                is_built_in_keyboard: false,
-              },
-            ],
-          },
-        ],
-      },
-    ],
-  },
   // Define the Hyper key itself
   {
     description: "Hyper Key (⌃⌥⇧⌘)",
@@ -397,12 +361,30 @@ const rules: KarabinerRules[] = [
 
 const devices = [
   {
+    // NuPhy Air75 V2 (wireless/BLE). Karabiner defaults `ignore: true` for
+    // pointing devices, and this keyboard presents a keyboard+pointing HID
+    // interface, so it must be opted in explicitly or it is never grabbed.
     identifiers: {
-      device_address: "c2-c0-d8-89-23-f3",
+      device_address: "c2-c0-d8-89-23-f7",
       is_keyboard: true,
       is_pointing_device: true,
     },
     ignore: false,
+    // Disable the built-in MacBook keyboard while the NuPhy is connected.
+    // The built-in trackpad is a separate HID device and is unaffected.
+    disable_built_in_keyboard_if_exists: true,
+  },
+  {
+    // NuPhy Air75 V2 (USB). Same reason: the keyboard+pointing USB interface
+    // would otherwise default to `ignore: true` and never be grabbed.
+    identifiers: {
+      vendor_id: 6645,
+      product_id: 12870,
+      is_keyboard: true,
+      is_pointing_device: true,
+    },
+    ignore: false,
+    disable_built_in_keyboard_if_exists: true,
   },
 ];
 
@@ -416,6 +398,9 @@ fs.writeFileSync(
       profiles: [
         {
           name: "Default",
+          virtual_hid_keyboard: {
+            keyboard_type_v2: "ansi",
+          },
           complex_modifications: {
             rules,
           },
