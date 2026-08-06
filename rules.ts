@@ -3,6 +3,42 @@ import { KarabinerRules } from "./types.ts";
 import { createHyperSubLayers, app, open, window, shell } from "./utils.ts";
 
 const rules: KarabinerRules[] = [
+  {
+    description:
+      "Disable built-in keyboard while an external keyboard is connected",
+    manipulators: [
+      {
+        type: "basic",
+        from: {
+          any: "key_code",
+          modifiers: {
+            optional: ["any"],
+          },
+        },
+        to: [],
+        conditions: [
+          {
+            type: "device_if",
+            identifiers: [
+              {
+                is_keyboard: true,
+                is_built_in_keyboard: true,
+              },
+            ],
+          },
+          {
+            type: "device_exists_if",
+            identifiers: [
+              {
+                is_keyboard: true,
+                is_built_in_keyboard: false,
+              },
+            ],
+          },
+        ],
+      },
+    ],
+  },
   // Define the Hyper key itself
   {
     description: "Hyper Key (⌃⌥⇧⌘)",

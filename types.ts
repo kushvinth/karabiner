@@ -116,6 +116,7 @@ type ModifiersKeys =
 
 export interface From {
   key_code?: KeyCode;
+  any?: "key_code" | "consumer_key_code" | "pointing_button";
   simultaneous?: SimultaneousFrom[];
   simultaneous_options?: SimultaneousOptions;
   modifiers?: Modifiers;
