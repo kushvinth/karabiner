@@ -2242,6 +2242,15 @@
         },
         {
           "identifiers": {
+            "device_address": "c2-c0-d8-89-23-f6",
+            "is_keyboard": true,
+            "is_pointing_device": true
+          },
+          "ignore": false,
+          "disable_built_in_keyboard_if_exists": true
+        },
+        {
+          "identifiers": {
             "vendor_id": 6645,
             "product_id": 12870,
             "is_keyboard": true,

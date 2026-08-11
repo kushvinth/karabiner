@@ -376,6 +376,17 @@ const devices = [
     disable_built_in_keyboard_if_exists: true,
   },
   {
+    // NuPhy Air75 V2-1 (wireless/BLE). Same keyboard+pointing HID interface,
+    // reports under a different BLE address, so it needs its own opt-in.
+    identifiers: {
+      device_address: "c2-c0-d8-89-23-f6",
+      is_keyboard: true,
+      is_pointing_device: true,
+    },
+    ignore: false,
+    disable_built_in_keyboard_if_exists: true,
+  },
+  {
     // NuPhy Air75 V2 (USB). Same reason: the keyboard+pointing USB interface
     // would otherwise default to `ignore: true` and never be grabbed.
     identifiers: {
