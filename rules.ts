@@ -366,7 +366,7 @@ const devices = [
     // pointing devices, and this keyboard presents a keyboard+pointing HID
     // interface, so it must be opted in explicitly or it is never grabbed.
     identifiers: {
-      device_address: "c2-c0-d8-89-23-f7",
+      device_address: "c2-c0-d8-89-23-f7", //change if the nuphy again messes up, get the addr using `karabiner_cli --list-connected-devices`
       is_keyboard: true,
       is_pointing_device: true,
     },
