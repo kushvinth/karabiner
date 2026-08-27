@@ -313,6 +313,32 @@ const rules: KarabinerRules[] = [
         "raycast://extensions/VladCuciureanu/toothpick/connect-favorite-device-2"
       ),
     },
+
+    // Cmd shortcuts (Caps Lock + key → Cmd + key)
+    g: {
+      to: [{ key_code: "g", modifiers: ["command"] }],
+      description: "Cmd + G (Find Next)",
+    },
+    p: {
+      to: [{ key_code: "p", modifiers: ["command"] }],
+      description: "Cmd + P (Print / Quick Open)",
+    },
+    t: {
+      to: [{ key_code: "t", modifiers: ["command"] }],
+      description: "Cmd + T (New Tab)",
+    },
+    n: {
+      to: [{ key_code: "n", modifiers: ["command"] }],
+      description: "Cmd + N (New Window)",
+    },
+    h: {
+      to: [{ key_code: "h", modifiers: ["command"] }],
+      description: "Cmd + H (Hide App)",
+    },
+    q: {
+      to: [{ key_code: "q", modifiers: ["command"] }],
+      description: "Cmd + Q (Quit App)",
+    },
   }).map((rule) =>
     rule.description === `Hyper Key sublayer "s"`
       ? {
