@@ -426,6 +426,14 @@
                     }
                   }
                 ],
+                "to_if_alone": [
+                  {
+                    "key_code": "o",
+                    "modifiers": [
+                      "left_control"
+                    ]
+                  }
+                ],
                 "conditions": [
                   {
                     "type": "variable_if",
@@ -1307,7 +1315,7 @@
                   {
                     "key_code": "b",
                     "modifiers": [
-                      "left_control"
+                      "left_command"
                     ]
                   }
                 ]
@@ -2452,11 +2460,11 @@
                   {
                     "key_code": "g",
                     "modifiers": [
-                      "command"
+                      "control"
                     ]
                   }
                 ],
-                "description": "Cmd + G (Find Next)",
+                "description": "Ctrl + G (Find Next)",
                 "type": "basic",
                 "from": {
                   "key_code": "g",
@@ -2554,11 +2562,11 @@
                   {
                     "key_code": "p",
                     "modifiers": [
-                      "command"
+                      "control"
                     ]
                   }
                 ],
-                "description": "Cmd + P (Print / Quick Open)",
+                "description": "Ctrl + P (Print / Quick Open)",
                 "type": "basic",
                 "from": {
                   "key_code": "p",
@@ -2656,11 +2664,11 @@
                   {
                     "key_code": "t",
                     "modifiers": [
-                      "command"
+                      "control"
                     ]
                   }
                 ],
-                "description": "Cmd + T (New Tab)",
+                "description": "Ctrl + T (New Tab)",
                 "type": "basic",
                 "from": {
                   "key_code": "t",
@@ -2758,11 +2766,11 @@
                   {
                     "key_code": "n",
                     "modifiers": [
-                      "command"
+                      "control"
                     ]
                   }
                 ],
-                "description": "Cmd + N (New Window)",
+                "description": "Ctrl + N (New Window)",
                 "type": "basic",
                 "from": {
                   "key_code": "n",
@@ -2860,11 +2868,11 @@
                   {
                     "key_code": "h",
                     "modifiers": [
-                      "command"
+                      "control"
                     ]
                   }
                 ],
-                "description": "Cmd + H (Hide App)",
+                "description": "Ctrl + H (Hide App)",
                 "type": "basic",
                 "from": {
                   "key_code": "h",
@@ -2962,11 +2970,11 @@
                   {
                     "key_code": "q",
                     "modifiers": [
-                      "command"
+                      "control"
                     ]
                   }
                 ],
-                "description": "Cmd + Q (Quit App)",
+                "description": "Ctrl + Q (Quit App)",
                 "type": "basic",
                 "from": {
                   "key_code": "q",
