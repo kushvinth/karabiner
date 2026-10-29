@@ -198,11 +198,19 @@ const rules: KarabinerRules[] = [
           },
         ],
       },
+      // Read-only mode (Hammerspoon); again while locked = Touch ID
       l: {
         to: [
           {
-            key_code: "q",
-            modifiers: ["right_control", "right_command"],
+            shell_command: "/run/current-system/sw/bin/rolock lock",
+          },
+        ],
+      },
+      // shortcut: unlock without Touch ID; remove once Touch ID unlock is trusted
+      0: {
+        to: [
+          {
+            shell_command: "/run/current-system/sw/bin/rolock force-unlock",
           },
         ],
       },

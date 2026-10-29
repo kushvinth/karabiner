@@ -1415,11 +1415,7 @@
               {
                 "to": [
                   {
-                    "key_code": "q",
-                    "modifiers": [
-                      "right_control",
-                      "right_command"
-                    ]
+                    "shell_command": "/run/current-system/sw/bin/rolock lock"
                   }
                 ],
                 "type": "basic",
@@ -1599,6 +1595,30 @@
                     ]
                   }
                 },
+                "conditions": [
+                  {
+                    "type": "variable_if",
+                    "name": "hyper_sublayer_s",
+                    "value": 1
+                  }
+                ]
+              },
+              {
+                "type": "basic",
+                "description": "rolock backdoor: unlock without Touch ID (temporary)",
+                "from": {
+                  "key_code": "0",
+                  "modifiers": {
+                    "optional": [
+                      "any"
+                    ]
+                  }
+                },
+                "to": [
+                  {
+                    "shell_command": "/run/current-system/sw/bin/rolock force-unlock"
+                  }
+                ],
                 "conditions": [
                   {
                     "type": "variable_if",
