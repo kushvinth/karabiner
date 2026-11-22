@@ -400,7 +400,7 @@ const devices = [
     // pointing devices, and this keyboard presents a keyboard+pointing HID
     // interface, so it must be opted in explicitly or it is never grabbed.
     identifiers: {
-      device_address: "c2-c0-d8-89-23-f7", //change if the nuphy again messes up, get the addr using `karabiner_cli --list-connected-devices`
+      device_address: "c2-c0-d8-89-23-89", //change if the nuphy again messes up, get the addr using `karabiner_cli --list-connected-devices`
       is_keyboard: true,
       is_pointing_device: true,
     },
@@ -413,7 +413,7 @@ const devices = [
     // NuPhy Air75 V2-1 (wireless/BLE). Same keyboard+pointing HID interface,
     // reports under a different BLE address, so it needs its own opt-in.
     identifiers: {
-      device_address: "c2-c0-d8-89-23-f6",
+      device_address: "c2-c0-d8-89-23-89",
       is_keyboard: true,
       is_pointing_device: true,
     },
